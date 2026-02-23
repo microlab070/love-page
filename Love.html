@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С любовью для тебя ✨</title>
+    <style>
+        :root {
+            --main-pink: #ff85a2;
+            --soft-pink: #ffeef2;
+            --dark-pink: #d63384;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--soft-pink);
+            font-family: 'Georgia', serif;
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+
+        /* მოძრავი გულების ფონი */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* მთავარი კონტეინერი */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--dark-pink);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--main-pink);
+        }
+
+        /* მუსიკის პლეერი */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ფოტოების გალერეა */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(214, 51, 132, 0.2);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .photo-caption {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--dark-pink);
+        }
+
+        /* ტექსტური ბლოკი */
+        .love-letter {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            margin-top: 60px;
+            line-height: 1.8;
+            box-shadow: inset 0 0 20px var(--soft-pink);
+            border: 1px solid #ffdae0;
+        }
+
+        /* ანიმაციები */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: var(--main-pink);
+            animation: float linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <div class="music-player">
+        <span style="font-size: 14px;">🎵 Наша музыка</span>
+        <audio controls loop>
+            <source src="mus/Гио Пика, MIRAVI - Мир (Official Video, 2024) @MELOMAN-HIT.mp3" type="audio/mpeg">
+            Ваш браузер не поддерживает музыку.
+        </audio>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Моя Вселенная ✨</h1>
+            <p class="subtitle">Ты — самое дорогое, что у меня есть</p>
+        </header>
+
+        <div class="gallery">
+            <div class="photo-frame">
+                <img src="images/1.jpg" alt="Ты">
+                <div class="photo-caption">Твоя красота ослепляет</div>
+            </div>
+            <div class="photo-frame">
+                <img src="images/2.jpg" alt="Мы">
+                <div class="photo-caption">Нас</div>
+            </div>
+            <div class="photo-frame">
+                <img src="images/4.jpg" alt="Любовь">
+                <div class="photo-caption">Люблю твою улыбку</div>
+            </div>
+        </div>
+
+        <div class="love-letter">
+            <h2 style="color: var(--dark-pink);">Только для тебя...</h2>
+            <p>
+                Знаешь, иногда слов не хватает, чтобы описать, насколько ты мне дорога. 
+                Этот маленький сайт — лишь крошечная часть того, что я чувствую. 
+                Я хочу, чтобы ты всегда помнила, какая ты особенная. <br><br>
+                Спасибо за каждый твой взгляд, за твой смех и за то, что ты рядом. 
+                Ты — моё вдохновение и моё счастье. ❤️
+            </p>
+        </div>
+
+        <footer style="margin-top: 50px; opacity: 0.7;">
+            <p>Создано с любовью специально для тебя 🌸</p>
+        </footer>
+    </div>
+
+    <script>
+        // გულების გენერატორი
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.duration = Math.random() * 3 + 2 + 's';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Навсегда вместе ✨</title>
+    <style>
+        :root {
+            --main-pink: #ff85a2;
+            --soft-pink: #ffeef2;
+            --dark-pink: #d63384;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--soft-pink);
+            font-family: 'Georgia', serif;
+            color: #4a4a4a;
+            text-align: center;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ტაიმერის სტილი */
+        .timer-section {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin: 30px 0;
+        }
+
+        .timer-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-pink);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-item {
+            background: var(--soft-pink);
+            padding: 10px 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-label {
+            display: block;
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.4s;
+        }
+
+        .photo-frame:hover { transform: scale(1.03); }
+
+        .photo-frame img {
+            width: 100%; height: 350px;
+            object-fit: cover; border-radius: 10px;
+        }
+
+        .love-letter {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            margin-top: 60px;
+            line-height: 1.8;
+            border: 1px solid #ffdae0;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            background: white; padding: 10px;
+            border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: absolute; color: var(--main-pink);
+            animation: float linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <div class="music-player">
+        <audio controls loop>
+            <source src="mus/Гио Пика, MIRAVI - Мир (Official Video, 2024) @MELOMAN-HIT.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 style="color: var(--dark-pink); font-size: 2.5rem;">Мы вместе уже:</h1>
+        </header>
+
+        <div class="timer-section">
+            <div class="timer-display" id="timer">
+                <div class="timer-item"><span id="days">0</span><span class="timer-label">Дней</span></div>
+                <div class="timer-item"><span id="hours">0</span><span class="timer-label">Часов</span></div>
+                <div class="timer-item"><span id="minutes">0</span><span class="timer-label">Минут</span></div>
+                <div class="timer-item"><span id="seconds">0</span><span class="timer-label">Секунд</span></div>
+            </div>
+        </div>
+
+
+        <div class="love-letter">
+            <h2>Расстояние — это лишь цифры ❤️</h2>
+            <p>
+                Я знаю, как тебе сейчас непросто, но помни: 
+                каждый прошедший день приближает нас к встрече. 
+                Этот таймер — доказательство того, что наша любовь 
+                становится только сильнее с каждой секундой. 
+                Я всегда рядом, даже если сейчас между нами километры.
+            </p>
+        </div>
+
+        <footer style="margin: 40px 0; opacity: 0.6;">Только для моей любимой</footer>
+    </div>
+
+    <script>
+        // ტაიმერის ლოგიკა
+        function updateTimer() {
+            // !!! ჩაწერე თქვენი თარიღი აქ (წელი, თვე-1, დღე) !!!
+            const startDate = new Date("2024-05-15T00:00:00"); 
+            const now = new Date();
+            const diff = now - startDate;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("days").innerText = d;
+            document.getElementById("hours").innerText = h;
+            document.getElementById("minutes").innerText = m;
+            document.getElementById("seconds").innerText = s;
+        }
+        setInterval(updateTimer, 1000);
+
+        // გულების ანიმაცია
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
+
+
+</body>
+</html>
